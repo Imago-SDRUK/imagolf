@@ -1,0 +1,11 @@
+question: "Wet but sunny: among the least cloudy tenth of the UK, where is the rainiest?"
+file: data/msoa_rainfall_least_cloudy.json
+geography: msoa
+highlight_play_area: true
+variable: rainfall
+variable_label: Annual rainfall (2017–2024 average)
+units: mm
+colourmap: ["#FF8F42", "#03CEA3", "#1877CF"]
+statistic: max
+top_n: 1
+time_limit: 30

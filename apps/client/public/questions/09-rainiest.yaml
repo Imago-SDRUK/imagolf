@@ -1,0 +1,10 @@
+question: Where is the rainiest place in the UK?
+file: data/msoa_rainfall.json
+geography: msoa
+variable: rainfall
+variable_label: Annual rainfall (2015–2024 average)
+units: mm
+colourmap: ["#FF8F42", "#03CEA3", "#1877CF"]
+statistic: max
+top_n: 1
+time_limit: 30

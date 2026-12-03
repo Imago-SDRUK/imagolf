@@ -1,0 +1,10 @@
+question: Where is the most polluted air in the UK?
+file: data/msoa_pm25.json
+geography: msoa
+variable: pm25
+variable_label: Annual mean PM2.5 (2015–2023 average)
+units: "µg/m³"
+colourmap: ["#1877CF", "#03CEA3", "#FF8F42"]
+statistic: max
+top_n: 7
+time_limit: 30

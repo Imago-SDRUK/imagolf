@@ -1,0 +1,11 @@
+.panel-menu-popup {
+  position: relative;
+  max-width: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.panel-menu-popup a {
+  color: var(--color-teal);
+  text-decoration: underline;
+}

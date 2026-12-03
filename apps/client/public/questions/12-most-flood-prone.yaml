@@ -1,0 +1,10 @@
+question: Where is the most flood-prone area in England and Wales?
+file: data/msoa_floods.json
+geography: msoa
+variable: flood_share
+variable_label: Land in flood zones 2 and 3
+units: "%"
+colourmap: ["#FF8F42", "#03CEA3", "#1877CF"]
+statistic: max
+top_n: 28
+time_limit: 30

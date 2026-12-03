@@ -1,0 +1,11 @@
+question: "Cloudy but dry: among the driest tenth of the UK, where is the cloudiest?"
+file: data/msoa_cloud_driest.json
+geography: msoa
+highlight_play_area: true
+variable: cloud_probability
+variable_label: Cloud probability (2017–2024 average)
+units: "%"
+colourmap: ["#1877CF", "#03CEA3"]
+statistic: max
+top_n: 6
+time_limit: 30
