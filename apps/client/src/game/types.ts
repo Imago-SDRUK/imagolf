@@ -32,8 +32,6 @@ and what the statistic of interest is (maximum/minimum/mean) so that we can chec
 */
 export type Question = z.infer<typeof questionSchema>
 
-export type Geography = Question["geography"]
-
 export type Coords = {
     lat: number
     lon: number

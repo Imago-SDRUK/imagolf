@@ -1,5 +1,5 @@
 question: Where in the UK is least likely to be cloudy?
-file: data/areas.json
+file: data/msoa_spf.json
 variable: cloud_probability
 variable_label: Cloud probability
 units: "%"
@@ -8,4 +8,4 @@ statistic: min
 top_n: 1
 time_limit: 30
 story: |
-  East Suffolk 030C in Felixstowe is the least cloudy area in SPF with a 55.4% cloud probability. This is in part due to its position on the East coast, partly because of its proximity to the coast, and partly due to the very flat orography of East Anglia.
+  Folkestone in Kent is the least cloudy area in SPF, with a cloud probability of 63.4% between 2017 and 2024. Most of the least cloudy areas are on England's south coast, away from Atlantic weather systems that bring cloud to the north and west of the UK, and with a much flatter topography than the West of the UK.

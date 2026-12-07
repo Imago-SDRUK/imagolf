@@ -4,13 +4,9 @@ import { z } from "zod"
 
 export const DEFAULT_COLOURMAP = ["#1877CF", "#03CEA3"] // Imago blue to teal
 
-// each geography has boundaries in data/<geography>.pmtiles, in a layer of the same name
-export const GEOGRAPHIES = ["lsoa", "msoa"] as const
-
 export const questionSchema = z.object({
     question: z.string(),
     file: z.string(),
-    geography: z.enum(GEOGRAPHIES).default("lsoa"), /* boundaries the areas in the file are keyed on */
     highlight_play_area: z.boolean().default(false), /* outline the areas in the file before lock-in, for questions limited to a few small areas */
     variable: z.string(),
     variable_label: z.string().nullable().default(null), /* optional label for the variable, to be displayed in the UI */

@@ -1,6 +1,5 @@
 question: Among the cloudiest 10% of the UK, where gets the most heatwave days?
 file: data/msoa_hot_spells_cloudiest.json
-geography: msoa
 highlight_play_area: true
 variable: hot_spell_days
 variable_label: Hot spell days per summer (2017–2024 average)

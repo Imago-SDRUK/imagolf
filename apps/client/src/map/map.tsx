@@ -4,11 +4,14 @@ import "./maplibre"
 import "./map.css"
 import Map, { Layer, Source, useMap, type MapRef } from "react-map-gl/maplibre"
 import type { FeatureIdentifier } from "maplibre-gl"
-import { DEFAULT_COLOURMAP, GEOGRAPHIES } from "../game/question"
-import type { Result, Area, Geography, Question, PlacedPin } from "../game/types"
+import { DEFAULT_COLOURMAP } from "../game/question"
+import type { Result, Area, Question, PlacedPin } from "../game/types"
 
 // credit statements for the various data
 const CREDITS = `ONS, NRS, NISRA (OGL) · Imago UKRI · <a href="${import.meta.env.BASE_URL}credits.html" target="_blank" rel="noopener noreferrer">Credits</a>`
+
+// coords for the UK for zooming back out on the questions
+const UK_BOUNDS: [number, number, number, number] = [-8.7, 49.8, 1.8, 60.9]
 
 // the map can't show anything outside maxBounds, so on wide screens it zooms in and crops the UK.
 // Keep latitudes 48-62, and widen the longitudes with the map's aspect ratio so that whole range fits
@@ -42,21 +45,21 @@ function ColourScale({ areas, variable, variableLabel, units, colourmap }: { are
     )
 }
 
-// an area's feature in its geography's boundary tiles, for setting and clearing feature state
-function areaFeature(geography: Geography, area: Area): FeatureIdentifier {
-    return { source: `${geography}-boundaries`, sourceLayer: geography, id: area.data_zone_code }
+// an area's feature in the boundary tiles, for setting and clearing feature state
+function areaFeature(area: Area): FeatureIdentifier {
+    return { source: "boundaries", sourceLayer: "msoa", id: area.data_zone_code }
 }
 
 // clears one feature state key from each area. Skipped if the map has been removed (e.g. on a hot reload),
 // as its feature state went with it and MapLibre throws if asked to clear it
-function clearAreaState(map: MapRef, areas: Area[], geography: Geography, key: string) {
+function clearAreaState(map: MapRef, areas: Area[], key: string) {
     if (!map.getMap().style) return
     for (const area of areas) {
-        map.removeFeatureState(areaFeature(geography, area), key)
+        map.removeFeatureState(areaFeature(area), key)
     }
 }
 
-function ChoroplethLayer({areas, variable, geography}: {areas: Area[], variable: string, geography: Geography}) {
+function ChoroplethLayer({areas, variable}: {areas: Area[], variable: string}) {
     const { current: map } = useMap()
 
     // Area[] as this then gives it a length property as it is an array
@@ -69,54 +72,49 @@ function ChoroplethLayer({areas, variable, geography}: {areas: Area[], variable:
             for (const area of areas) { 
                 const raw = (area as any)[variable]
                 const normalised = (raw - min) / (max - min) * 100 // normalise to 0-100
-                map.setFeatureState(areaFeature(geography, area), { value: normalised })
+                map.setFeatureState(areaFeature(area), { value: normalised })
             }
             // Clean-up when we move to the next question
-            return () => clearAreaState(map, areas, geography, "value")
-            }, [map, areas, variable, geography])
+            return () => clearAreaState(map, areas, "value")
+            }, [map, areas, variable])
             return null
 }
 
 // marks the areas in the question's data file, so questions limited to some areas (e.g. Manchester or London)
 // only fill those areas before lock-in
-function PlayAreaLayer({areas, geography}: {areas: Area[], geography: Geography}) {
+function PlayAreaLayer({areas}: {areas: Area[]}) {
     const { current: map } = useMap()
 
     useEffect(() => {
         if (!map) return
         for (const area of areas) {
-            map.setFeatureState(areaFeature(geography, area), { inPlay: true })
+            map.setFeatureState(areaFeature(area), { inPlay: true })
         }
-        return () => clearAreaState(map, areas, geography, "inPlay")
-    }, [map, areas, geography])
+        return () => clearAreaState(map, areas, "inPlay")
+    }, [map, areas])
     return null
 }
 
 
-// boundary source and layers for one geography. Every geography stays mounted and only the current one is
-// visible, so switching question doesn't remove a source while its feature states are being cleaned up
-function Boundaries({ geography, visible, colourStops, playAreaLoaded, showPlayAreaOutline }: {
-    geography: Geography,
-    visible: boolean,
+// boundary source and layers
+function Boundaries({ colourStops, playAreaLoaded, showPlayAreaOutline }: {
     colourStops: (string | number)[],
     playAreaLoaded: boolean,
     showPlayAreaOutline: boolean
   }) {
-    const layout = { visibility: visible ? "visible" : "none" } as const
     return (
         <Source
-            id={`${geography}-boundaries`}
+            id="boundaries"
             type="vector"
-            url={"pmtiles://" + window.location.origin + import.meta.env.BASE_URL + `data/${geography}.pmtiles`}
+            url={"pmtiles://" + window.location.origin + import.meta.env.BASE_URL + "data/msoa.pmtiles"}
             promoteId="data_zone_code"
         >
             {/* Outlines - always visible, faded outside the play area. z-order to make them below place names, town is the lowest place name type */}
             <Layer
-                id={`${geography}-outline`}
+                id="boundaries-outline"
                 type="line"
-                source-layer={geography}
+                source-layer="msoa"
                 beforeId="place_town"
-                layout={layout}
                 paint={{
                     "line-color": "#03CEA3", // imago teal
                     "line-width": 0.2,
@@ -125,10 +123,9 @@ function Boundaries({ geography, visible, colourStops, playAreaLoaded, showPlayA
             />
             {/* Highlight area being hovered over */}
             <Layer
-                id={`${geography}-highlight`}
+                id="boundaries-highlight"
                 type="line"
-                source-layer={geography}
-                layout={layout}
+                source-layer="msoa"
                 paint={{
                     "line-color": "#FF8F42",
                     "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 2, 0],
@@ -137,11 +134,10 @@ function Boundaries({ geography, visible, colourStops, playAreaLoaded, showPlayA
             {/* Fill - intended to make the areas distinct on the map and show the "play area".
                 Fills everything blue until the question's areas load, then dims the areas not in play */}
             <Layer
-                id={`${geography}-solid`}
+                id="boundaries-solid"
                 type="fill"
                 beforeId="place_town"
-                source-layer={geography}
-                layout={layout}
+                source-layer="msoa"
                 paint={{
                     "fill-color": playAreaLoaded ? ["case", ["boolean", ["feature-state", "inPlay"], false], "#1877CF", "#000000"] : "#1877CF",
                     "fill-opacity": playAreaLoaded ? ["case", ["boolean", ["feature-state", "inPlay"], false], 0.2, 0.4] : 0.2,
@@ -149,11 +145,11 @@ function Boundaries({ geography, visible, colourStops, playAreaLoaded, showPlayA
             />
             {/* Outline just the area in play, if a question is limited to a specific area (e.g. London or Manchester) */}
             <Layer
-                id={`${geography}-play-area`}
+                id="boundaries-play-area"
                 type="line"
-                source-layer={geography}
+                source-layer="msoa"
                 beforeId="place_town"
-                layout={{ visibility: visible && showPlayAreaOutline ? "visible" : "none" }}
+                layout={{ visibility: showPlayAreaOutline ? "visible" : "none" }}
                 paint={{
                     "line-color": "#03CEA3", // imago teal
                     "line-width": ["interpolate", ["linear"], ["zoom"], 4, 6, 7, 3, 10, 0.5],
@@ -162,11 +158,10 @@ function Boundaries({ geography, visible, colourStops, playAreaLoaded, showPlayA
             />
             {/* Fill - only visible when the feature state has a value (set in the parent component) */}
             <Layer
-                id={`${geography}-fill`}
+                id="boundaries-fill"
                 type="fill"
-                source-layer={geography}
+                source-layer="msoa"
                 beforeId="place_town"
-                layout={layout}
                 paint={{
                 "fill-color": [
                     "case",
@@ -191,21 +186,20 @@ export function UKMap({locked, setPin, areas, question, children}: {
     children: React.ReactNode
   }) {
     const variable = question?.variable || ""
-    const geography = question?.geography || "lsoa"
     const colourmap = question?.colourmap || DEFAULT_COLOURMAP
     // flat colour distribution in [0, 100]
     const colourStops = colourmap.flatMap((colour, i) => [i / (colourmap.length - 1) * 100, colour])
 
     const [hoveredCode, setHoveredCode] = useState<string | null>(null)
     const [cursorPos, setCursorPos] = useState<{ x: number; y: number } | null>(null)
-    // keep the source with the code, as the geography can change between hovering and leaving an area
+    // keep the source with the code
     const hoveredRef = useRef<FeatureIdentifier | null>(null)
     // sized from the window at first, then from the map itself whenever it resizes
     const [maxBounds, setMaxBounds] = useState(() => maxBoundsFor(window.innerWidth, window.innerHeight))
     return (
     <>
     <Map
-        initialViewState={{ bounds: [-8.7, 49.8, 1.8, 60.9] }}
+        initialViewState={{ bounds: UK_BOUNDS }}
         maxBounds={maxBounds}
         onResize={(e) => {
             const container = e.target.getContainer()
@@ -214,7 +208,7 @@ export function UKMap({locked, setPin, areas, question, children}: {
         style={{ width: "100%", height: "100%", flex: 1, minHeight: 0 }}
         mapStyle="https://tiles.openfreemap.org/styles/fiord"
         attributionControl={{ customAttribution: CREDITS }}
-        interactiveLayerIds={[`${geography}-solid`, `${geography}-highlight`]}
+        interactiveLayerIds={["boundaries-solid", "boundaries-highlight"]}
         // highlight areas under the cursor, and show a tooltip with the data zone code
         onMouseMove={(e) => {
             const feature = e.features?.[0]
@@ -245,27 +239,22 @@ export function UKMap({locked, setPin, areas, question, children}: {
         onClick={(e) => {
             if (locked) return
             // query where was clicked and get the data_zone_code of the area under the cursor (if any)
-            const feature = e.target.queryRenderedFeatures(e.point, { layers: [`${geography}-solid`] })[0]
+            const feature = e.target.queryRenderedFeatures(e.point, { layers: ["boundaries-solid"] })[0]
             setPin({ longitude: e.lngLat.lng, latitude: e.lngLat.lat, areaCode: feature?.properties.data_zone_code ?? null })
         }}
     >
         {children}
-        {GEOGRAPHIES.map(g => (
-            <Boundaries
-                key={g}
-                geography={g}
-                visible={g === geography}
-                colourStops={colourStops}
-                playAreaLoaded={areas.length > 0}
-                showPlayAreaOutline={!locked && (question?.highlight_play_area || false)}
-            />
-        ))}
-        <PlayAreaLayer areas={areas} geography={geography} />
+        <Boundaries
+            colourStops={colourStops}
+            playAreaLoaded={areas.length > 0}
+            showPlayAreaOutline={!locked && (question?.highlight_play_area || false)}
+        />
+        <PlayAreaLayer areas={areas} />
         {/* Render the choropleth map once the answer is locked in */}
-        <ChoroplethLayer areas={locked ? areas : []} variable={variable} geography={geography} />
-        </Map>
+        <ChoroplethLayer areas={locked ? areas : []} variable={variable} />
         {/* Colour scale - only renders after the answer is locked in */}
         <ColourScale areas={locked ? areas : []} variable={variable} variableLabel={question?.variable_label || null} units={question?.units || null} colourmap={colourmap} />
+        </Map>
         {hoveredCode && cursorPos && (
             <div className="tooltip" style={{ left: cursorPos.x + 10, top: cursorPos.y + 10
             }}>
@@ -278,6 +267,24 @@ export function UKMap({locked, setPin, areas, question, children}: {
 
 // Draws a line between the pin and the target, to quickly visualise how far away the guess was
 export function LineBetweenPins({pin, result}: {pin: { longitude: number, latitude: number }, result: Result}) {
+    const { current: map } = useMap()
+
+    useEffect(() => {
+        if (!map) return
+        // zoom to show the pin and the target a bit closer, pad so the colour scale and results panel don't get in the way
+        const { clientWidth, clientHeight } = map.getContainer()
+        const padding = clientWidth <= 600
+            ? { top: clientHeight / 2 + 24, bottom: 140, left: 48, right: 48 }
+            : { top: 48, bottom: 48, left: 48, right: 400 + 48 }
+        const lons = [pin.longitude, result.nearestTarget.centroid_lon]
+        const lats = [pin.latitude, result.nearestTarget.centroid_lat]
+        map.fitBounds([Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)], { padding, maxZoom: 8 })
+        // zoom back out to the UK when starting the next question
+        return () => {
+            if (map.getMap().style) map.fitBounds(UK_BOUNDS)
+        }
+    }, [map, pin, result])
+
     return (
         <Source 
         type="geojson"
@@ -293,6 +300,15 @@ export function LineBetweenPins({pin, result}: {pin: { longitude: number, latitu
           }
         }}
         >
+          {/* dash the colour scale as navy and orange so it always shows up regardless of colour scale */}
+          <Layer
+          type="line"
+          layout={{ "line-cap": "round" }}
+          paint={{
+            "line-color": "#24226F", // imago navy
+            "line-width": 6,
+          }}
+          />
           <Layer 
           type="line"
           paint={{

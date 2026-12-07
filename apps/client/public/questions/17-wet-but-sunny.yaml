@@ -1,6 +1,5 @@
 question: Among the least cloudy 10% of the UK, where is the rainiest?
 file: data/msoa_rainfall_least_cloudy.json
-geography: msoa
 highlight_play_area: true
 variable: rainfall
 variable_label: Annual rainfall (2017–2024 average)

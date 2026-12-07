@@ -1,6 +1,5 @@
 question: Where gets the most days of extreme rainfall?
 file: data/msoa_rainfall.json
-geography: msoa
 variable: extreme_rain_days
 variable_label: Extreme rainfall days per year (2015–2024 average)
 units: days

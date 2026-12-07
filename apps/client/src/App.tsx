@@ -20,7 +20,7 @@ function App() {
   // game state 
   const [state, dispatch] = useReducer(gameReducer, initialGameState);
   const { pin, targetPin, locked, result, targets, question, questionIndex,
-        started, totalScore, showSummary, timeLeft, timeUp, showStory, 
+        started, totalScore, showSummary, timeLeft, timeUp, 
         showResults, areas, all_questions } = state
 
   // UI hooks
@@ -209,27 +209,21 @@ function handleLockIn() {
           
         )}
 
+        {/* Display results and story */}
+        {locked && !showSummary && question && (
+          <ResultsPanel result={result} question={question} timeUp={timeUp} open={showResults} onToggle={() => dispatch({ type: "TOGGLE_RESULTS" })}>
+            {/* Next question / Show summary buttons */}
+            {locked && !showSummary && questionIndex < all_questions.length - 1 && (
+              <button onClick={handleNextQuestion} className="button button-progress">Next question</button>
+            )}
+            {locked && !showSummary && questionIndex === all_questions.length - 1 && (
+              <button onClick={handleShowSummary} className="button button-summary">Show summary</button>
+            )}
+          </ResultsPanel>
+        )}
+
       </UKMap>
       
-
-      {/* Display results and story */}
-      {locked && !showSummary && question && (showResults || showStory) && (
-        <div className="overlay-backdrop overlay-reveal">
-          <div className="reveal-panels">
-            {showResults && result && (
-              <ResultsPanel result={result} question={question} timeUp={timeUp} onClose={() => dispatch({ type: "DISMISS_RESULTS" })} />
-            )}
-            {showStory && (
-              <div className="panel panel-story">
-                <h3>Info</h3>
-                <p>{question?.story}</p>
-                <button className="close-button" onClick={() => dispatch({ type: "DISMISS_STORY" })}>×</button>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
 
       {/* Summary message that displays at the end of the game */}
       {showSummary && (
@@ -251,13 +245,6 @@ function handleLockIn() {
       {/* Controls */}
       <div className="bar">
       {/* Buttons go here */}
-        {/* Next question / Show summary buttons */}
-        {locked && !showSummary && questionIndex < all_questions.length - 1 && (
-          <button onClick={handleNextQuestion} className="button button-progress">Next question</button>
-        )}
-        {locked && !showSummary && questionIndex === all_questions.length - 1 && (
-          <button onClick={handleShowSummary} className="button button-summary">Show summary</button>
-        )}
         {/* Start button */}
         {(!started && all_questions.length > 0 &&
           <button 

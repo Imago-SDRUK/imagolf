@@ -1,6 +1,5 @@
 question: Where in the UK has the smallest difference between summer and winter temperatures?
 file: data/msoa_seasons.json
-geography: msoa
 variable: seasonal_range
 variable_label: Summer minus winter temperature (2015–2024 average)
 units: "°C"

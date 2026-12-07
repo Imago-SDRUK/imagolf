@@ -1,6 +1,5 @@
 question: Where do you get the most heatwave days?
 file: data/msoa_temperature.json
-geography: msoa
 variable: hot_spell_days
 variable_label: Hot spell days per summer (2015–2024 average)
 units: days

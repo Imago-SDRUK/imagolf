@@ -1,5 +1,5 @@
 question: Where in the UK is most likely to be cloudy?
-file: data/areas.json
+file: data/msoa_spf.json
 variable: cloud_probability
 variable_label: Cloud probability
 units: "%"
@@ -8,4 +8,4 @@ statistic: max
 top_n: 1
 time_limit: 30
 story: |
-  Ballyclare_B3 in County Antrim is the cloudiest area in SPF, with a cloud probability of 81.2%. The cloudiest parts of the UK are Scotland and Northern Ireland, where weather systems such as extratropical storms arrive off the Atlantic and the steep orography causes cloud formation and relief rainfall.
+  Faughan_H, near Derry in Northern Ireland, is the cloudiest MSOA in SPF, with a cloud probability of 82.0% between 2017 and 2024. The cloudiest parts of the UK are Scotland and Northern Ireland, where weather systems such as extratropical storms arrive off the Atlantic and the steep orography causes cloud formation and relief rainfall.

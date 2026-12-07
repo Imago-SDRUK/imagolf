@@ -1,6 +1,5 @@
 question: Where is the driest place in the UK?
 file: data/msoa_rainfall.json
-geography: msoa
 variable: rainfall
 variable_label: Annual rainfall (2015–2024 average)
 units: mm

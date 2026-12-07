@@ -1,6 +1,7 @@
+import type { ReactNode } from "react"
 import type { Area, Question, Result } from "../game/types"
 
-function ResultsPanel({ result, question, timeUp, onClose }: { result: Result | null; question: Question; timeUp: boolean; onClose: () => void }) {
+function ResultsPanel({ result, question, timeUp, open, onToggle, children }: { result: Result | null; question: Question; timeUp: boolean; open: boolean; onToggle: () => void; children: ReactNode }) {
     const formatValue = (area: Area) => `${Number(area[question.variable]).toFixed(1)}${question.units ? ` ${question.units}` : ""}`
     // area name + a rough geographical descriptor (like the city or county)
     const formatPlace = (area: Area) => [area.name || area.data_zone_code, area.broad_area].filter(Boolean).join(", ")
@@ -14,7 +15,11 @@ function ResultsPanel({ result, question, timeUp, onClose }: { result: Result | 
               {result.valueScore > 0 && result.valueScore === result.score && (
                 <p className="partial-credit">Partial credit! Your guess is in the best 5%.</p>
               )}
-              <div style={{ fontSize: "13px" }}>
+            </>
+          )}
+          {open && (
+            <div className="panel-story">
+              {result && <div style={{ fontSize: "13px" }}>
                 <p style={{ margin: "4px 0" }}>Target coordinates: {result.nearestTarget.centroid_lat.toFixed(3)}, {result.nearestTarget.centroid_lon.toFixed(3)}</p>
                 <p style={{ margin: "4px 0" }}>{result.nearestTarget.name ? "Target area" : "Target data zone code"}: {formatPlace(result.nearestTarget)}</p>
                 <p style={{ margin: "4px 0" }}>{question.variable_label || question.variable}: {formatValue(result.nearestTarget)}</p>
@@ -24,10 +29,19 @@ function ResultsPanel({ result, question, timeUp, onClose }: { result: Result | 
                 {result.pinArea && (
                   <p style={{ margin: "4px 0" }}>Your area: {formatPlace(result.pinArea)} ({formatValue(result.pinArea)})</p>
                 )}
-              </div>
-              <button className="close-button" onClick={onClose}>×</button>
-            </>
+              </div>}
+              {question.story && (
+                <>
+                  <h3>Info</h3>
+                  <p>{question.story}</p>
+                </>
+              )}
+            </div>
           )}
+          <div className="results-actions">
+            <button className="button-inline" onClick={onToggle}>{open ? "Hide details" : "Show details"}</button>
+            {children}
+          </div>
         </div>
     )
 }

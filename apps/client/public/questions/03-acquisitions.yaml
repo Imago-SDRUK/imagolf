@@ -1,10 +1,10 @@
 question: Where in the UK has the most Sentinel-2 acquisitions?
-file: data/areas.json
+file: data/msoa_spf.json
 variable: num_acquisitions
 variable_label: Number of acquisitions
 colourmap: ["#1877CF", "#03CEA3", "#FF8F42"]
 statistic: max
-top_n: 818
+top_n: 106
 time_limit: 30
 story: |
   As you can see from the map, the distribution of acquisitions by Sentinel-2 is very uneven. This is due to the orbit that the satellite takes over the country, resulting in some areas being observed more than others. The nature of the orbit results in a few small areas being observed significantly more than their neighbours.

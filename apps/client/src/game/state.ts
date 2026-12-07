@@ -15,7 +15,6 @@ export type GameState = {
     showSummary: boolean
     timeLeft: number | null
     timeUp: boolean
-    showStory: boolean
     showResults: boolean
     areas: Area[] 
     all_questions: Question[]
@@ -34,7 +33,6 @@ export const initialGameState: GameState = {
     showSummary: false,
     timeLeft: null,
     timeUp: false,
-    showStory: false,
     showResults: false,
     areas: [],
     all_questions: []
@@ -49,8 +47,7 @@ export type GameAction =
   | { type: "TIME_UP" }
   | { type: "TIMER_TICK" }
   | { type: "SHOW_SUMMARY" }
-  | { type: "DISMISS_STORY" }
-  | { type: "DISMISS_RESULTS" }
+  | { type: "TOGGLE_RESULTS" }
   | { type: "RESET" }
   | { type: "LOAD_AREAS"; areas: Area[]; targets: Area[] }
   | { type: "LOAD_QUESTIONS"; questions: Question[] }
@@ -74,11 +71,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case "SET_PIN":
       return { ...state, pin: action.pin }
 
-    case "DISMISS_STORY":
-      return { ...state, showStory: false }
-
-    case "DISMISS_RESULTS":
-      return { ...state, showResults: false }
+    case "TOGGLE_RESULTS":
+      return { ...state, showResults: !state.showResults }
 
     case "SHOW_SUMMARY":
       return { ...state, showSummary: true }
@@ -90,7 +84,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case "TIME_UP":
       return { ...state, timeUp: true,
         locked: true,
-        showStory: !!state.question?.story, // questions without a story skip the info panel
+        showResults: true,
        }
 
     case "LOCK_IN":
@@ -101,7 +95,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         result: action.result,
         targetPin: action.targetPin,
         totalScore: state.totalScore + action.result.score,
-        showStory: !!state.question?.story,
         showResults: true
       }
 
@@ -122,7 +115,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           locked: false,
           result: null,
           timeLeft: nextQuestion.time_limit,
-          showStory: false,
           showResults: false,
           timeUp: false,
           areas: [],

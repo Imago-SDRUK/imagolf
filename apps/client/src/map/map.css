@@ -43,17 +43,20 @@
   pointer-events: none;
 }
 
+/* colour scale lives on the botto right of the map */
 .colour-scale {
   position: absolute;
-  bottom: 10%;
-  left: 12px;
+  bottom: 56px;
+  right: 12px;
   z-index: 5;
+  min-width: 150px;
   font-family: var(--font-main);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .colour-scale-bar {
-  width: 150px;
+  width: 100%;
+  box-sizing: border-box;
   height: 12px;
   border-radius: 4px;
   border: 1px solid var(--color-navy);

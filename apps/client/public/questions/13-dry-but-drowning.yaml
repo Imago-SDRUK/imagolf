@@ -1,6 +1,5 @@
 question: Among the driest 10% of the UK, where is the most flood-prone area?
 file: data/msoa_floods_driest.json
-geography: msoa
 highlight_play_area: true
 variable: flood_share
 variable_label: Land in flood zones 2 and 3

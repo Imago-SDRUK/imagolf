@@ -1,6 +1,5 @@
 question: Where would you go to breathe the cleanest air?
 file: data/msoa_pm25.json
-geography: msoa
 variable: pm25
 variable_label: Annual mean PM2.5 (2015–2023 average)
 units: "µg/m³"

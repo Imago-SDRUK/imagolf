@@ -1,6 +1,5 @@
 question: "Which is rainier: Manchester or London?"
 file: data/msoa_rainfall_manchester_london.json
-geography: msoa
 highlight_play_area: true
 variable: rainfall
 variable_label: Annual rainfall (2015–2024 average)
