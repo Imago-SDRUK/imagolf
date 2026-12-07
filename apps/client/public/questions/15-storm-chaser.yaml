@@ -1,4 +1,4 @@
-question: "Storm chaser: where gets the most days of extreme rainfall?"
+question: Where gets the most days of extreme rainfall?
 file: data/msoa_rainfall.json
 geography: msoa
 variable: extreme_rain_days
@@ -8,3 +8,5 @@ colourmap: ["#FF8F42", "#03CEA3", "#1877CF"]
 statistic: max
 top_n: 1
 time_limit: 30
+story: |
+  North East Derbyshire 012, south of Chesterfield, gets the most extreme rainfall days in our data: 34.6 a year, rather than ~21 for a typical area. Extreme rainfall days are defined as days with rainfall more than 4 standard deviations above the area's historical daily average. This means it picks out where heavy rain is most unusual, rather than where the most rain falls.

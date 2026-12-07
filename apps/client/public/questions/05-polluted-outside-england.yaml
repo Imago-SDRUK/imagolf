@@ -8,3 +8,5 @@ colourmap: ["#1877CF", "#03CEA3", "#FF8F42"]
 statistic: max
 top_n: 3
 time_limit: 30
+story: |
+  Outside England, the most polluted air is in Cardiff. South Wales is one of the most industrialised areas in the country, with several large industrial towns between Swansea and Newport (anyone who has driven past Port Talbot can attest to this!). The level of pollution has resulted in the introduction of several 50 mph zones on the M4 in an attempt to combat this.

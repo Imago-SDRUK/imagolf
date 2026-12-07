@@ -9,3 +9,5 @@ colourmap: ["#FF8F42", "#03CEA3", "#1877CF"]
 statistic: max
 top_n: 1
 time_limit: 30
+story: |
+  Manchester lives up to its reputation in our data, averaging 1,004 mm of rain a year against London's 651. The driest area in Manchester is wetter than the wettest area in London.

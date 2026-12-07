@@ -8,3 +8,5 @@ colourmap: ["#FF8F42", "#03CEA3", "#1877CF"]
 statistic: min
 top_n: 3
 time_limit: 30
+story: |
+  Tendring 011 on the Essex coast is the UK's driest area with 513 mm of rain a year, about 60% of the average value per MSOA for the UK.

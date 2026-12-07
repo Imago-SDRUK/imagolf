@@ -5,7 +5,7 @@ import { Marker as Pin } from "react-map-gl/maplibre"
 import "maplibre-gl/dist/maplibre-gl.css"
 import "./map/maplibre"
 import { LineBetweenPins, UKMap } from "./map/map"
-import { haversineDistance, calculateScore } from "./game/scoring"
+import { haversineDistance, calculateScore, calculateValueScore } from "./game/scoring"
 import { questionSchema } from "./game/question"
 import { gameReducer, initialGameState } from "./game/state"
 import TimerDisplay from "./components/timer"
@@ -67,12 +67,18 @@ function handleLockIn() {
       }
     }
   }
-  if (!nearestTarget) return
-  const score = nearestDistance === null ? 0 : calculateScore(nearestDistance)
+  if (!nearestTarget || !question) return
+  const distanceScore = nearestDistance === null ? 0 : calculateScore(nearestDistance)
+  // score for the value of the area the pin landed in, if it landed in an area in play
+  const pinArea = areas.find(a => a.data_zone_code === pin?.areaCode) ?? null
+  const valueScore = pinArea
+    ? calculateValueScore(Number(pinArea[question.variable]), areas.map(a => Number(a[question.variable])), question.statistic)
+    : 0
+  const score = Math.max(distanceScore, valueScore)
   // dispatch the LOCK_IN action with the result and target pin
   dispatch({
     type: "LOCK_IN",
-    result: { score, distance: nearestDistance, nearestTarget },
+    result: { score, distance: nearestDistance, nearestTarget, pinArea, valueScore },
     targetPin: { longitude: nearestTarget.centroid_lon, latitude: nearestTarget.centroid_lat },
   })
 }

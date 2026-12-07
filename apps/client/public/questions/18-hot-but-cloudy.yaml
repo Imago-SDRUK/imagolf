@@ -1,0 +1,13 @@
+question: Among the cloudiest 10% of the UK, where gets the most heatwave days?
+file: data/msoa_hot_spells_cloudiest.json
+geography: msoa
+highlight_play_area: true
+variable: hot_spell_days
+variable_label: Hot spell days per summer (2017–2024 average)
+units: days
+colourmap: ["#1877CF", "#03CEA3", "#FF8F42"]
+statistic: max
+top_n: 1
+time_limit: 30
+story: |
+  Manchester 024 in south Manchester gets the most heatwave days in the UK's cloudiest 10%, at 4.6 a year. Compared to other cloudy places in the UK, Manchester is further south, and is subject to the urban heat island effect (buildings and roads soaking up heat and releasing it slowly).

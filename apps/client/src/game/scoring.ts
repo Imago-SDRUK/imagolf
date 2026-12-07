@@ -31,3 +31,15 @@ export function calculateScore(distance: number): number {
     const score = Math.round(maxScore * Math.exp(-Math.max(0, distance - maxBreakpoint) / k));
     return score;
 }
+
+/* score for the value of an area rather than its distance to the max. this gives some partial score for 
+areas that are close in value to the best area, even if they are far away. */
+export function calculateValueScore(value: number, values: number[], statistic: "max" | "min"): number {
+    /* max 500 points for partial scoring */
+    const maxValueScore = 500;
+    /* as long as the user gets within 1 - bestShare of the best value in percentiles */
+    const bestShare = 0.05;
+    const betterAreas = values.filter(v => statistic === "max" ? v > value : v < value).length;
+    const fraction = 1 - betterAreas / values.length / bestShare;
+    return Math.round(maxValueScore * Math.max(0, fraction));
+}

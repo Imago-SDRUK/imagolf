@@ -8,3 +8,5 @@ colourmap: ["#FF8F42", "#03CEA3", "#1877CF"]
 statistic: max
 top_n: 28
 time_limit: 30
+story: |
+  12 of the 28 most flood-prone areas are in Hull, which sits on low, flat land on the banks of the Humber, and 11 are along the Thames in London. This level of vulnerability to flooding is what led to the construction of the Thames Barrier. This flood barrier is designed with current sea levels in mind; climate change and sea-level rise poses a significant challenge to this.

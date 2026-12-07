@@ -150,6 +150,10 @@
 .panel-results p {
   margin: 4px 0;
 }
+.panel-results .partial-credit {
+  color: #03CEA3; /* imago teal */
+  font-weight: 600;
+}
 
 .panel-story {
   position: relative;

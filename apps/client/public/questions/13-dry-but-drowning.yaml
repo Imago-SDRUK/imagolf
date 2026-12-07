@@ -1,4 +1,4 @@
-question: "Dry but drowning: among the driest tenth of the UK, where is the most flood-prone area?"
+question: Among the driest 10% of the UK, where is the most flood-prone area?
 file: data/msoa_floods_driest.json
 geography: msoa
 highlight_play_area: true
@@ -9,3 +9,5 @@ colourmap: ["#FF8F42", "#03CEA3", "#1877CF"]
 statistic: max
 top_n: 13
 time_limit: 30
+story: |
+  No surprise given the answer to the last question; 13 areas in the UK's driest 10% lie entirely within flood zones. Nine are along the Thames in London, and the rest are on the Thames Estuary, the Humber and the Fens. This is because their flood risk comes from tides, storm surges and rivers carrying rain from far upstream, rather than from the rain that falls locally.

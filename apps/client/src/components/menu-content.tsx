@@ -36,6 +36,8 @@ export function ScoringOverlay({ show, onClose }: { show: boolean; onClose: () =
         <p> Answers within 50 km of the correct answer will get full marks. Answers 100 km away will receive half of the total,
             and scores continue to decay exponentially with distance after that.
         </p>
+        <p>You can also get partial credit, up to 500 points, if the area you pick is in the best 5% for the question,
+            even if it's far away from the answer.</p>
         <p><i>Remember: If you do not place a pin before the timer runs out, you will score 0 points for that round.</i></p>
         <button className="button-inline" onClick={onClose}>Got it</button>
       </div>

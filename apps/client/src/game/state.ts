@@ -1,9 +1,9 @@
 // Code for managing game state
 
-import type { Question, Area, Result } from "./types";
+import type { Question, Area, Result, PlacedPin } from "./types";
 
 export type GameState = {
-    pin: { longitude: number, latitude: number } | null
+    pin: PlacedPin | null
     targetPin: { longitude: number, latitude: number } | null
     locked: boolean
     result: Result | null
@@ -44,7 +44,7 @@ export type GameAction =
     // list of possible actions for the game
   | { type: "START" }
   | { type: "NEXT_QUESTION" }
-  | { type: "SET_PIN"; pin: { longitude: number; latitude: number } }
+  | { type: "SET_PIN"; pin: PlacedPin }
   | { type: "LOCK_IN"; result: Result; targetPin: { longitude: number; latitude: number } }
   | { type: "TIME_UP" }
   | { type: "TIMER_TICK" }

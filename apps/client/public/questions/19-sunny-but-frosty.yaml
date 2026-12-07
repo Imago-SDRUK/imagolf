@@ -1,0 +1,13 @@
+question: Among the frostiest 10% of the UK, where is the least cloudy?
+file: data/msoa_cloud_frostiest.json
+geography: msoa
+highlight_play_area: true
+variable: cloud_probability
+variable_label: Cloud probability (2017–2024 average)
+units: "%"
+colourmap: ["#1877CF", "#03CEA3"]
+statistic: min
+top_n: 9
+time_limit: 30
+story: |
+  East Hampshire 007 is the least cloudy area in the UK's frostiest 10%, with a cloud probability of 69.4% in SPF and 29 frost days a winter. This is because heat escapes into space on clear, still nights, so the clearer skies of southern England make it frostier than you might expect so far south.

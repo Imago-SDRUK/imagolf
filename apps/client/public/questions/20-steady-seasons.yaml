@@ -1,0 +1,12 @@
+question: Where in the UK has the smallest difference between summer and winter temperatures?
+file: data/msoa_seasons.json
+geography: msoa
+variable: seasonal_range
+variable_label: Summer minus winter temperature (2015–2024 average)
+units: "°C"
+colourmap: ["#1877CF", "#03CEA3", "#FF8F42"]
+statistic: min
+top_n: 3
+time_limit: 30
+story: |
+  North Mainland in Shetland has the UK's smallest difference between summer and winter temperatures: 11.9°C in summer and 4.7°C in winter, just 7.2°C apart, rather than ~11°C difference for a typical area. This is because the surrounding sea warms up and cools down much more slowly than the land, keeping the islands cool in summer and mild in winter.

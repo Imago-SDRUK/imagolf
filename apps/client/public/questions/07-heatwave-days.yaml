@@ -8,3 +8,5 @@ colourmap: ["#1877CF", "#03CEA3", "#FF8F42"]
 statistic: max
 top_n: 1
 time_limit: 30
+story: |
+  Hillingdon 032 near Heathrow gets the most hot spell days: 13.6 per summer, rather than ~4 for a typical area. Heatwaves are defined as sequential groups of 3 or more days at 25°C or above. This is likely due to a combination of the area being heavily built up, close to an airport, and its location far from the cooling effects of the Atlantic.

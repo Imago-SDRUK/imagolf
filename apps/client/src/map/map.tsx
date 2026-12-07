@@ -5,7 +5,7 @@ import "./map.css"
 import Map, { Layer, Source, useMap, type MapRef } from "react-map-gl/maplibre"
 import type { FeatureIdentifier } from "maplibre-gl"
 import { DEFAULT_COLOURMAP, GEOGRAPHIES } from "../game/question"
-import type { Result, Area, Geography, Question } from "../game/types"
+import type { Result, Area, Geography, Question, PlacedPin } from "../game/types"
 
 // credit statements for the various data
 const CREDITS = `ONS, NRS, NISRA (OGL) · Imago UKRI · <a href="${import.meta.env.BASE_URL}credits.html" target="_blank" rel="noopener noreferrer">Credits</a>`
@@ -185,7 +185,7 @@ function Boundaries({ geography, visible, colourStops, playAreaLoaded, showPlayA
 // main map component, restricted to the UK, with a click handler that sets the pin location if the map is not locked
 export function UKMap({locked, setPin, areas, question, children}: {
     locked: boolean,
-    setPin: (pin: { longitude: number, latitude: number }) => void,
+    setPin: (pin: PlacedPin) => void,
     areas: Area[],
     question: Question | null, // null before the game starts
     children: React.ReactNode
@@ -242,7 +242,12 @@ export function UKMap({locked, setPin, areas, question, children}: {
             setHoveredCode(null)
             setCursorPos(null)
         }}
-        onClick={(e) => {if (!locked) setPin({ longitude: e.lngLat.lng , latitude: e.lngLat.lat })} }
+        onClick={(e) => {
+            if (locked) return
+            // query where was clicked and get the data_zone_code of the area under the cursor (if any)
+            const feature = e.target.queryRenderedFeatures(e.point, { layers: [`${geography}-solid`] })[0]
+            setPin({ longitude: e.lngLat.lng, latitude: e.lngLat.lat, areaCode: feature?.properties.data_zone_code ?? null })
+        }}
     >
         {children}
         {GEOGRAPHIES.map(g => (

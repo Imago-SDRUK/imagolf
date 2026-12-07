@@ -1,4 +1,4 @@
-question: "Cloudy but dry: among the driest tenth of the UK, where is the cloudiest?"
+question: Among the driest 10% of the UK, where is the cloudiest?
 file: data/msoa_cloud_driest.json
 geography: msoa
 highlight_play_area: true
@@ -9,3 +9,5 @@ colourmap: ["#1877CF", "#03CEA3"]
 statistic: max
 top_n: 6
 time_limit: 30
+story: |
+  Darlington 009 in County Durham is the cloudiest area in the UK's driest 10%, with a cloud probability of 76.7% in SPF but only 642 mm of rain a year. This is partly because much of the UK's cloud is low and thin, giving little rain, and partly because Darlington sits in the rain shadow of the Pennines.

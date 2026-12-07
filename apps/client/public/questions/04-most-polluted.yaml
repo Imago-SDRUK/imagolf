@@ -8,3 +8,5 @@ colourmap: ["#1877CF", "#03CEA3", "#FF8F42"]
 statistic: max
 top_n: 7
 time_limit: 30
+story: |
+  Swale 001, on the Kent side of the Thames Estuary, has the UK's most polluted air according to CLiVE. This is likely due to high buildup of PM2.5 (particulate matter of size 2.5 microns or below) in London.

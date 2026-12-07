@@ -1,4 +1,4 @@
-question: "Wet but sunny: among the least cloudy tenth of the UK, where is the rainiest?"
+question: Among the least cloudy 10% of the UK, where is the rainiest?
 file: data/msoa_rainfall_least_cloudy.json
 geography: msoa
 highlight_play_area: true
@@ -9,3 +9,5 @@ colourmap: ["#FF8F42", "#03CEA3", "#1877CF"]
 statistic: max
 top_n: 1
 time_limit: 30
+story: |
+  Rhondda Cynon Taf 031, west of Cardiff, is the rainiest area in the UK's least cloudy 10%, with 1,476 mm of rain a year and a cloud probability of 70.2% in SPF. Weather systems cause significant rain, exacerbated by the orography, but it is fairly clear in between these heavy rainfall events.

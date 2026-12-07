@@ -7,8 +7,4 @@ statistic: max
 top_n: 818
 time_limit: 30
 story: |
-  The number of acquisitions is a measure of how many times the area has been imaged by satellites. This is important because it affects the quality of the data we can use to estimate cloudiness.
-
-  As we can see from the map, the pattern is quite variable across the UK, with some small areas getting many more acquisitions! This is due to the orbit of the satellite - some areas are imaged more frequently than others, and the satellite's orbit is not perfectly uniform across the UK.
-
-  You may notice that the acquisition pattern looks strange in some parts of the UK - this is due to the fact that we are aggregating down to LSOA level. The pattern on this map looks closer to the actual acquisition pattern where we have more densely packed LSOAs, and stranger where we have larger ones. This also explains why some LSOAs have a decimal number of acquisitions - since we are averaging the acquisition count per pixel across the LSOA!
+  As you can see from the map, the distribution of acquisitions by Sentinel-2 is very uneven. This is due to the orbit that the satellite takes over the country, resulting in some areas being observed more than others. The nature of the orbit results in a few small areas being observed significantly more than their neighbours.
